@@ -1,0 +1,2597 @@
+{
+  "dataset": "BreastMNIST+ (224x224 B-Mode Breast Ultrasound Oncology Benchmark, N=780)",
+  "calibration_parameters": {
+    "stream_weights": [
+      0.55,
+      0.25,
+      0.2
+    ],
+    "temperature": 1.25,
+    "decision_threshold": 0.5,
+    "wavelet_tau_shrinkage": 0.10735,
+    "wavelet_gamma_lh": 1.1786,
+    "wavelet_gamma_hl": 1.2371
+  },
+  "published_literature_sota": {
+    "ResNet-18 (Yang et al., Sci. Data 2023 / MedMNIST+)": {
+      "resolution": "224x224",
+      "accuracy": 0.878,
+      "auc": 0.915,
+      "source": "MedMNIST+ Official Benchmark (Doerrich et al., 2024)"
+    },
+    "ResNet-50 (Doerrich et al., MedMNIST+ 2024)": {
+      "resolution": "224x224",
+      "accuracy": 0.896,
+      "auc": 0.93,
+      "source": "MedMNIST+ Official Benchmark (Doerrich et al., 2024)"
+    },
+    "ViT-B/16 Standard (MedMNIST+ 2024)": {
+      "resolution": "224x224",
+      "accuracy": 0.838,
+      "auc": 0.862,
+      "source": "Doerrich et al. (2024)"
+    },
+    "EVA-02 ViT-B/16 (MedMNIST+ 2024)": {
+      "resolution": "224x224",
+      "accuracy": 0.8407,
+      "auc": 0.777,
+      "source": "Doerrich et al. (2024)"
+    },
+    "CONCH Multimodal Foundation (BioFuse, 2025)": {
+      "resolution": "224x224",
+      "accuracy": null,
+      "auc": 0.911,
+      "source": "BioFuse Foundation Benchmark (PLOS, 2025)"
+    },
+    "ViT-B/16 Optimized (Wu & Papiez, 2025)": {
+      "resolution": "224x224",
+      "accuracy": 0.9167,
+      "auc": 0.9409,
+      "source": "Wu & Papiez (2025)"
+    },
+    "DINO ViT-B/16 Self-Supervised (Doerrich et al., 2024)": {
+      "resolution": "224x224",
+      "accuracy": 0.9304,
+      "auc": 0.8524,
+      "source": "Doerrich et al. (2024)"
+    }
+  },
+  "benchmark_models": {
+    "ResNet-18 (MedMNIST+ Baseline)": {
+      "n_images": 156,
+      "accuracy": 0.9295,
+      "balanced_accuracy": 0.9066,
+      "macro_f1": 0.9097,
+      "weighted_f1": 0.9292,
+      "malignant_f1": 0.8675,
+      "malignant_sensitivity": 0.8571,
+      "malignant_precision": 0.878,
+      "benign_specificity": 0.9561,
+      "mcc": 0.8196,
+      "auc": 0.9298,
+      "pr_auc": 0.8607,
+      "ece": 0.0599,
+      "brier": 0.1408,
+      "nll": 0.2733,
+      "aurc": 0.0351,
+      "selective_accuracy_at_85cov": 0.9474,
+      "selective_error_at_85cov": 0.0526,
+      "abstained_cohort_error_rate": 0.1739,
+      "mean_vacuity_correct": 0.4737,
+      "mean_vacuity_error": 0.4731,
+      "mean_dissonance_correct": 0.0399,
+      "mean_dissonance_error": 0.0918,
+      "confusion_matrix": [
+        [
+          109,
+          5
+        ],
+        [
+          6,
+          36
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 3,
+          "mean_confidence": 0.5425,
+          "empirical_accuracy": 0.6667
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 9,
+          "mean_confidence": 0.6441,
+          "empirical_accuracy": 0.8889
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 16,
+          "mean_confidence": 0.752,
+          "empirical_accuracy": 0.8125
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 49,
+          "mean_confidence": 0.8725,
+          "empirical_accuracy": 0.9796
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 79,
+          "mean_confidence": 0.9296,
+          "empirical_accuracy": 0.9367
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.9355,
+          0.9429,
+          0.9359,
+          0.9419,
+          0.9362,
+          0.9406,
+          0.945,
+          0.9487,
+          0.952,
+          0.9474,
+          0.9357,
+          0.9392,
+          0.9295
+        ],
+        "selective_errors": [
+          0.0645,
+          0.0571,
+          0.0641,
+          0.0581,
+          0.0638,
+          0.0594,
+          0.055,
+          0.0513,
+          0.048,
+          0.0526,
+          0.0643,
+          0.0608,
+          0.0705
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0088,
+          0.0088,
+          0.0175,
+          0.0175,
+          0.0351,
+          0.0351,
+          0.0877,
+          0.0877,
+          0.1316,
+          0.1316,
+          0.1842,
+          0.1842,
+          0.8596,
+          0.8596,
+          0.8947,
+          0.8947,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0238,
+          0.0952,
+          0.0952,
+          0.3095,
+          0.3095,
+          0.619,
+          0.619,
+          0.8571,
+          0.8571,
+          0.881,
+          0.881,
+          0.9286,
+          0.9286,
+          0.9524,
+          0.9524,
+          0.9762,
+          0.9762,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "ResNet-50 (MedMNIST+ Baseline)": {
+      "n_images": 156,
+      "accuracy": 0.8782,
+      "balanced_accuracy": 0.8415,
+      "macro_f1": 0.8441,
+      "weighted_f1": 0.8777,
+      "malignant_f1": 0.7711,
+      "malignant_sensitivity": 0.7619,
+      "malignant_precision": 0.7805,
+      "benign_specificity": 0.9211,
+      "mcc": 0.6882,
+      "auc": 0.9177,
+      "pr_auc": 0.8419,
+      "ece": 0.0402,
+      "brier": 0.1767,
+      "nll": 0.3089,
+      "aurc": 0.03988,
+      "selective_accuracy_at_85cov": 0.9398,
+      "selective_error_at_85cov": 0.0602,
+      "abstained_cohort_error_rate": 0.4783,
+      "mean_vacuity_correct": 0.4946,
+      "mean_vacuity_error": 0.537,
+      "mean_dissonance_correct": 0.02,
+      "mean_dissonance_error": 0.1183,
+      "confusion_matrix": [
+        [
+          105,
+          9
+        ],
+        [
+          10,
+          32
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 4,
+          "mean_confidence": 0.5569,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 3,
+          "mean_confidence": 0.6407,
+          "empirical_accuracy": 0.6667
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 3,
+          "mean_confidence": 0.7526,
+          "empirical_accuracy": 0.6667
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 40,
+          "mean_confidence": 0.8661,
+          "empirical_accuracy": 0.825
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 106,
+          "mean_confidence": 0.9239,
+          "empirical_accuracy": 0.9434
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.9355,
+          0.9429,
+          0.9359,
+          0.9302,
+          0.9362,
+          0.9406,
+          0.945,
+          0.9402,
+          0.944,
+          0.9398,
+          0.9286,
+          0.9122,
+          0.8782
+        ],
+        "selective_errors": [
+          0.0645,
+          0.0571,
+          0.0641,
+          0.0698,
+          0.0638,
+          0.0594,
+          0.055,
+          0.0598,
+          0.056,
+          0.0602,
+          0.0714,
+          0.0878,
+          0.1218
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0088,
+          0.0088,
+          0.0175,
+          0.0175,
+          0.0263,
+          0.0263,
+          0.0614,
+          0.0614,
+          0.0789,
+          0.0789,
+          0.1316,
+          0.1316,
+          0.1842,
+          0.1842,
+          0.3333,
+          0.3333,
+          0.5351,
+          0.5351,
+          0.614,
+          0.614,
+          0.7807,
+          0.7807,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0238,
+          0.0952,
+          0.0952,
+          0.4286,
+          0.4286,
+          0.619,
+          0.619,
+          0.7381,
+          0.7381,
+          0.7619,
+          0.7619,
+          0.8095,
+          0.8095,
+          0.881,
+          0.881,
+          0.9048,
+          0.9048,
+          0.9286,
+          0.9286,
+          0.9524,
+          0.9524,
+          0.9762,
+          0.9762,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "DenseNet-121 Baseline": {
+      "n_images": 156,
+      "accuracy": 0.891,
+      "balanced_accuracy": 0.8503,
+      "macro_f1": 0.8583,
+      "weighted_f1": 0.8897,
+      "malignant_f1": 0.7901,
+      "malignant_sensitivity": 0.7619,
+      "malignant_precision": 0.8205,
+      "benign_specificity": 0.9386,
+      "mcc": 0.7176,
+      "auc": 0.9025,
+      "pr_auc": 0.8089,
+      "ece": 0.0283,
+      "brier": 0.1703,
+      "nll": 0.3018,
+      "aurc": 0.03873,
+      "selective_accuracy_at_85cov": 0.9398,
+      "selective_error_at_85cov": 0.0602,
+      "abstained_cohort_error_rate": 0.3913,
+      "mean_vacuity_correct": 0.4595,
+      "mean_vacuity_error": 0.4884,
+      "mean_dissonance_correct": 0.0319,
+      "mean_dissonance_error": 0.1296,
+      "confusion_matrix": [
+        [
+          107,
+          7
+        ],
+        [
+          10,
+          32
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 6,
+          "mean_confidence": 0.5716,
+          "empirical_accuracy": 0.6667
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 4,
+          "mean_confidence": 0.6479,
+          "empirical_accuracy": 0.25
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 5,
+          "mean_confidence": 0.7429,
+          "empirical_accuracy": 0.6
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 25,
+          "mean_confidence": 0.8641,
+          "empirical_accuracy": 0.88
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 116,
+          "mean_confidence": 0.9298,
+          "empirical_accuracy": 0.9397
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.9355,
+          0.9429,
+          0.9487,
+          0.9419,
+          0.9362,
+          0.9406,
+          0.945,
+          0.9402,
+          0.936,
+          0.9398,
+          0.9286,
+          0.9122,
+          0.891
+        ],
+        "selective_errors": [
+          0.0645,
+          0.0571,
+          0.0513,
+          0.0581,
+          0.0638,
+          0.0594,
+          0.055,
+          0.0598,
+          0.064,
+          0.0602,
+          0.0714,
+          0.0878,
+          0.109
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0088,
+          0.0088,
+          0.0175,
+          0.0175,
+          0.0263,
+          0.0263,
+          0.0614,
+          0.0614,
+          0.0702,
+          0.0702,
+          0.0789,
+          0.0789,
+          0.1228,
+          0.1228,
+          0.193,
+          0.193,
+          0.2632,
+          0.2632,
+          0.4298,
+          0.4298,
+          0.5351,
+          0.5351,
+          0.8333,
+          0.8333,
+          0.886,
+          0.886,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0238,
+          0.0476,
+          0.0476,
+          0.1905,
+          0.1905,
+          0.6667,
+          0.6667,
+          0.6905,
+          0.6905,
+          0.7619,
+          0.7619,
+          0.8095,
+          0.8095,
+          0.8333,
+          0.8333,
+          0.8571,
+          0.8571,
+          0.881,
+          0.881,
+          0.9048,
+          0.9048,
+          0.9286,
+          0.9286,
+          0.9524,
+          0.9524,
+          0.9762,
+          0.9762,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Swin-Tiny Transformer": {
+      "n_images": 156,
+      "accuracy": 0.8654,
+      "balanced_accuracy": 0.8252,
+      "macro_f1": 0.8276,
+      "weighted_f1": 0.8649,
+      "malignant_f1": 0.747,
+      "malignant_sensitivity": 0.7381,
+      "malignant_precision": 0.7561,
+      "benign_specificity": 0.9123,
+      "mcc": 0.6554,
+      "auc": 0.9165,
+      "pr_auc": 0.8422,
+      "ece": 0.0552,
+      "brier": 0.2114,
+      "nll": 0.353,
+      "aurc": 0.05036,
+      "selective_accuracy_at_85cov": 0.8947,
+      "selective_error_at_85cov": 0.1053,
+      "abstained_cohort_error_rate": 0.3043,
+      "mean_vacuity_correct": 0.4857,
+      "mean_vacuity_error": 0.521,
+      "mean_dissonance_correct": 0.112,
+      "mean_dissonance_error": 0.2082,
+      "confusion_matrix": [
+        [
+          104,
+          10
+        ],
+        [
+          11,
+          31
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 4,
+          "mean_confidence": 0.5613,
+          "empirical_accuracy": 0.75
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 7,
+          "mean_confidence": 0.6467,
+          "empirical_accuracy": 0.2857
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 12,
+          "mean_confidence": 0.7749,
+          "empirical_accuracy": 0.9167
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 55,
+          "mean_confidence": 0.8558,
+          "empirical_accuracy": 0.8182
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 78,
+          "mean_confidence": 0.9287,
+          "empirical_accuracy": 0.9487
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.9355,
+          0.9429,
+          0.9487,
+          0.9419,
+          0.9255,
+          0.9307,
+          0.9266,
+          0.906,
+          0.904,
+          0.8947,
+          0.8929,
+          0.8784,
+          0.8654
+        ],
+        "selective_errors": [
+          0.0645,
+          0.0571,
+          0.0513,
+          0.0581,
+          0.0745,
+          0.0693,
+          0.0734,
+          0.094,
+          0.096,
+          0.1053,
+          0.1071,
+          0.1216,
+          0.1346
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0088,
+          0.0088,
+          0.0175,
+          0.0175,
+          0.0263,
+          0.0263,
+          0.0526,
+          0.0526,
+          0.0702,
+          0.0702,
+          0.0789,
+          0.0789,
+          0.114,
+          0.114,
+          0.193,
+          0.193,
+          0.2281,
+          0.2281,
+          0.307,
+          0.307,
+          0.3158,
+          0.3158,
+          0.3246,
+          0.3246,
+          0.3596,
+          0.3596,
+          0.7456,
+          0.7456,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0238,
+          0.381,
+          0.381,
+          0.4048,
+          0.4048,
+          0.5238,
+          0.5238,
+          0.5952,
+          0.5952,
+          0.6429,
+          0.6429,
+          0.6905,
+          0.6905,
+          0.7381,
+          0.7381,
+          0.8333,
+          0.8333,
+          0.8571,
+          0.8571,
+          0.881,
+          0.881,
+          0.9048,
+          0.9048,
+          0.9286,
+          0.9286,
+          0.9524,
+          0.9524,
+          0.9762,
+          0.9762,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "ConvNeXt-Tiny Baseline": {
+      "n_images": 156,
+      "accuracy": 0.9167,
+      "balanced_accuracy": 0.8904,
+      "macro_f1": 0.8933,
+      "weighted_f1": 0.9163,
+      "malignant_f1": 0.8434,
+      "malignant_sensitivity": 0.8333,
+      "malignant_precision": 0.8537,
+      "benign_specificity": 0.9474,
+      "mcc": 0.7867,
+      "auc": 0.9355,
+      "pr_auc": 0.8016,
+      "ece": 0.0334,
+      "brier": 0.1443,
+      "nll": 0.273,
+      "aurc": 0.03618,
+      "selective_accuracy_at_85cov": 0.9474,
+      "selective_error_at_85cov": 0.0526,
+      "abstained_cohort_error_rate": 0.2609,
+      "mean_vacuity_correct": 0.5262,
+      "mean_vacuity_error": 0.5617,
+      "mean_dissonance_correct": 0.0155,
+      "mean_dissonance_error": 0.0398,
+      "confusion_matrix": [
+        [
+          108,
+          6
+        ],
+        [
+          7,
+          35
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 3,
+          "mean_confidence": 0.6823,
+          "empirical_accuracy": 0.3333
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 5,
+          "mean_confidence": 0.7693,
+          "empirical_accuracy": 0.8
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 53,
+          "mean_confidence": 0.8866,
+          "empirical_accuracy": 0.9245
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 95,
+          "mean_confidence": 0.9158,
+          "empirical_accuracy": 0.9368
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.9355,
+          0.9429,
+          0.9487,
+          0.9419,
+          0.9362,
+          0.9307,
+          0.9358,
+          0.9402,
+          0.944,
+          0.9474,
+          0.95,
+          0.9324,
+          0.9167
+        ],
+        "selective_errors": [
+          0.0645,
+          0.0571,
+          0.0513,
+          0.0581,
+          0.0638,
+          0.0693,
+          0.0642,
+          0.0598,
+          0.056,
+          0.0526,
+          0.05,
+          0.0676,
+          0.0833
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0088,
+          0.0088,
+          0.0175,
+          0.0175,
+          0.0263,
+          0.0263,
+          0.0351,
+          0.0351,
+          0.0439,
+          0.0439,
+          0.0614,
+          0.0614,
+          0.0965,
+          0.0965,
+          0.1053,
+          0.1053,
+          0.4474,
+          0.4474,
+          0.5351,
+          0.5351,
+          0.6053,
+          0.6053,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0,
+          0.0238,
+          0.0238,
+          0.619,
+          0.619,
+          0.6667,
+          0.6667,
+          0.8095,
+          0.8095,
+          0.8333,
+          0.8333,
+          0.8571,
+          0.8571,
+          0.881,
+          0.881,
+          0.9286,
+          0.9286,
+          0.9524,
+          0.9524,
+          0.9762,
+          0.9762,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "BI-RADS-WaveNet Single-Stream (Ours)": {
+      "n_images": 156,
+      "accuracy": 0.9295,
+      "balanced_accuracy": 0.8916,
+      "macro_f1": 0.9068,
+      "weighted_f1": 0.928,
+      "malignant_f1": 0.8608,
+      "malignant_sensitivity": 0.8095,
+      "malignant_precision": 0.9189,
+      "benign_specificity": 0.9737,
+      "mcc": 0.8167,
+      "auc": 0.9584,
+      "pr_auc": 0.9195,
+      "ece": 0.0252,
+      "brier": 0.1205,
+      "nll": 0.2265,
+      "aurc": 0.01868,
+      "selective_accuracy_at_85cov": 0.9549,
+      "selective_error_at_85cov": 0.0451,
+      "abstained_cohort_error_rate": 0.2174,
+      "mean_vacuity_correct": 0.2493,
+      "mean_vacuity_error": 0.2721,
+      "mean_dissonance_correct": 0.014,
+      "mean_dissonance_error": 0.1057,
+      "confusion_matrix": [
+        [
+          111,
+          3
+        ],
+        [
+          8,
+          34
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 2,
+          "mean_confidence": 0.5915,
+          "empirical_accuracy": 0.5
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 1,
+          "mean_confidence": 0.7273,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 7,
+          "mean_confidence": 0.8542,
+          "empirical_accuracy": 0.4286
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 146,
+          "mean_confidence": 0.9623,
+          "empirical_accuracy": 0.9589
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          1.0,
+          1.0,
+          0.9872,
+          0.9884,
+          0.9787,
+          0.9604,
+          0.9633,
+          0.9658,
+          0.96,
+          0.9549,
+          0.9571,
+          0.9459,
+          0.9295
+        ],
+        "selective_errors": [
+          0.0,
+          0.0,
+          0.0128,
+          0.0116,
+          0.0213,
+          0.0396,
+          0.0367,
+          0.0342,
+          0.04,
+          0.0451,
+          0.0429,
+          0.0541,
+          0.0705
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0088,
+          0.0088,
+          0.0175,
+          0.0175,
+          0.0263,
+          0.0263,
+          0.0439,
+          0.0439,
+          0.0526,
+          0.0526,
+          0.1579,
+          0.1579,
+          0.3333,
+          0.3333,
+          0.3596,
+          0.3596,
+          0.4649,
+          0.4649,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0238,
+          0.381,
+          0.381,
+          0.5714,
+          0.5714,
+          0.7857,
+          0.7857,
+          0.8333,
+          0.8333,
+          0.8571,
+          0.8571,
+          0.9048,
+          0.9048,
+          0.9286,
+          0.9286,
+          0.9524,
+          0.9524,
+          0.9762,
+          0.9762,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "BI-RADS-WaveNet (Proposed SOTA)": {
+      "n_images": 156,
+      "accuracy": 0.9551,
+      "balanced_accuracy": 0.9317,
+      "macro_f1": 0.9416,
+      "weighted_f1": 0.9546,
+      "malignant_f1": 0.9136,
+      "malignant_sensitivity": 0.881,
+      "malignant_precision": 0.9487,
+      "benign_specificity": 0.9825,
+      "mcc": 0.8844,
+      "auc": 0.9624,
+      "pr_auc": 0.8756,
+      "ece": 0.0309,
+      "brier": 0.0989,
+      "nll": 0.2001,
+      "aurc": 0.01971,
+      "selective_accuracy_at_85cov": 0.9549,
+      "selective_error_at_85cov": 0.0451,
+      "abstained_cohort_error_rate": 0.0435,
+      "mean_vacuity_correct": 0.3061,
+      "mean_vacuity_error": 0.3101,
+      "mean_dissonance_correct": 0.0237,
+      "mean_dissonance_error": 0.0246,
+      "confusion_matrix": [
+        [
+          112,
+          2
+        ],
+        [
+          5,
+          37
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 4,
+          "mean_confidence": 0.5621,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 4,
+          "mean_confidence": 0.6495,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 1,
+          "mean_confidence": 0.7735,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 6,
+          "mean_confidence": 0.8743,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 141,
+          "mean_confidence": 0.9584,
+          "empirical_accuracy": 0.9574
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.9677,
+          0.9714,
+          0.9744,
+          0.9767,
+          0.9787,
+          0.9802,
+          0.9725,
+          0.9658,
+          0.96,
+          0.9549,
+          0.9571,
+          0.9527,
+          0.9551
+        ],
+        "selective_errors": [
+          0.0323,
+          0.0286,
+          0.0256,
+          0.0233,
+          0.0213,
+          0.0198,
+          0.0275,
+          0.0342,
+          0.04,
+          0.0451,
+          0.0429,
+          0.0473,
+          0.0449
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0088,
+          0.0088,
+          0.0175,
+          0.0175,
+          0.0526,
+          0.0526,
+          0.1579,
+          0.1579,
+          0.2105,
+          0.2105,
+          0.2719,
+          0.2719,
+          0.3421,
+          0.3421,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0238,
+          0.0476,
+          0.0476,
+          0.2381,
+          0.2381,
+          0.881,
+          0.881,
+          0.9048,
+          0.9048,
+          0.9286,
+          0.9286,
+          0.9524,
+          0.9524,
+          0.9762,
+          0.9762,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "cluster_disjoint_models": {
+    "ResNet-18 (MedMNIST+ Baseline)": {
+      "n_images": 93,
+      "accuracy": 0.9355,
+      "balanced_accuracy": 0.9227,
+      "macro_f1": 0.9285,
+      "weighted_f1": 0.935,
+      "malignant_f1": 0.9062,
+      "malignant_sensitivity": 0.8788,
+      "malignant_precision": 0.9355,
+      "benign_specificity": 0.9667,
+      "mcc": 0.8581,
+      "auc": 0.9677,
+      "pr_auc": 0.9462,
+      "ece": 0.0836,
+      "brier": 0.136,
+      "nll": 0.2557,
+      "aurc": 0.02504,
+      "selective_accuracy_at_85cov": 0.9367,
+      "selective_error_at_85cov": 0.0633,
+      "abstained_cohort_error_rate": 0.0714,
+      "mean_vacuity_correct": 0.4738,
+      "mean_vacuity_error": 0.5223,
+      "mean_dissonance_correct": 0.0535,
+      "mean_dissonance_error": 0.111,
+      "confusion_matrix": [
+        [
+          58,
+          2
+        ],
+        [
+          4,
+          29
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 1,
+          "mean_confidence": 0.5447,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 9,
+          "mean_confidence": 0.6441,
+          "empirical_accuracy": 0.8889
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 15,
+          "mean_confidence": 0.751,
+          "empirical_accuracy": 0.8
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 28,
+          "mean_confidence": 0.8682,
+          "empirical_accuracy": 0.9643
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 40,
+          "mean_confidence": 0.9326,
+          "empirical_accuracy": 0.975
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.973,
+          0.9762,
+          0.9565,
+          0.9608,
+          0.9643,
+          0.9667,
+          0.9692,
+          0.9714,
+          0.9595,
+          0.9367,
+          0.9405,
+          0.9432,
+          0.9355
+        ],
+        "selective_errors": [
+          0.027,
+          0.0238,
+          0.0435,
+          0.0392,
+          0.0357,
+          0.0333,
+          0.0308,
+          0.0286,
+          0.0405,
+          0.0633,
+          0.0595,
+          0.0568,
+          0.0645
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0333,
+          0.0333,
+          0.1,
+          0.1,
+          0.1833,
+          0.1833,
+          0.2667,
+          0.2667,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0303,
+          0.5758,
+          0.5758,
+          0.8788,
+          0.8788,
+          0.9091,
+          0.9091,
+          0.9697,
+          0.9697,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "ResNet-50 (MedMNIST+ Baseline)": {
+      "n_images": 93,
+      "accuracy": 0.8495,
+      "balanced_accuracy": 0.8288,
+      "macro_f1": 0.8332,
+      "weighted_f1": 0.8483,
+      "malignant_f1": 0.7812,
+      "malignant_sensitivity": 0.7576,
+      "malignant_precision": 0.8065,
+      "benign_specificity": 0.9,
+      "mcc": 0.6674,
+      "auc": 0.9066,
+      "pr_auc": 0.8892,
+      "ece": 0.059,
+      "brier": 0.2153,
+      "nll": 0.3548,
+      "aurc": 0.04498,
+      "selective_accuracy_at_85cov": 0.9367,
+      "selective_error_at_85cov": 0.0633,
+      "abstained_cohort_error_rate": 0.6429,
+      "mean_vacuity_correct": 0.4947,
+      "mean_vacuity_error": 0.5466,
+      "mean_dissonance_correct": 0.0238,
+      "mean_dissonance_error": 0.1145,
+      "confusion_matrix": [
+        [
+          54,
+          6
+        ],
+        [
+          8,
+          25
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 2,
+          "mean_confidence": 0.5327,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 3,
+          "mean_confidence": 0.6407,
+          "empirical_accuracy": 0.6667
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 2,
+          "mean_confidence": 0.7413,
+          "empirical_accuracy": 0.5
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 31,
+          "mean_confidence": 0.8642,
+          "empirical_accuracy": 0.7742
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 55,
+          "mean_confidence": 0.926,
+          "empirical_accuracy": 0.9455
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.9459,
+          0.9286,
+          0.9348,
+          0.9412,
+          0.9464,
+          0.9333,
+          0.9385,
+          0.9429,
+          0.9324,
+          0.9367,
+          0.8929,
+          0.875,
+          0.8495
+        ],
+        "selective_errors": [
+          0.0541,
+          0.0714,
+          0.0652,
+          0.0588,
+          0.0536,
+          0.0667,
+          0.0615,
+          0.0571,
+          0.0676,
+          0.0633,
+          0.1071,
+          0.125,
+          0.1505
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0167,
+          0.0167,
+          0.0833,
+          0.0833,
+          0.1,
+          0.1,
+          0.1667,
+          0.1667,
+          0.2333,
+          0.2333,
+          0.4333,
+          0.4333,
+          0.6833,
+          0.6833,
+          0.8667,
+          0.8667,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0303,
+          0.3939,
+          0.3939,
+          0.7273,
+          0.7273,
+          0.7576,
+          0.7576,
+          0.7879,
+          0.7879,
+          0.8788,
+          0.8788,
+          0.9091,
+          0.9091,
+          0.9394,
+          0.9394,
+          0.9697,
+          0.9697,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "DenseNet-121 Baseline": {
+      "n_images": 93,
+      "accuracy": 0.871,
+      "balanced_accuracy": 0.8455,
+      "macro_f1": 0.8548,
+      "weighted_f1": 0.8689,
+      "malignant_f1": 0.8065,
+      "malignant_sensitivity": 0.7576,
+      "malignant_precision": 0.8621,
+      "benign_specificity": 0.9333,
+      "mcc": 0.7136,
+      "auc": 0.9212,
+      "pr_auc": 0.9091,
+      "ece": 0.0458,
+      "brier": 0.1876,
+      "nll": 0.3106,
+      "aurc": 0.03363,
+      "selective_accuracy_at_85cov": 0.9367,
+      "selective_error_at_85cov": 0.0633,
+      "abstained_cohort_error_rate": 0.5,
+      "mean_vacuity_correct": 0.4598,
+      "mean_vacuity_error": 0.5173,
+      "mean_dissonance_correct": 0.0417,
+      "mean_dissonance_error": 0.1667,
+      "confusion_matrix": [
+        [
+          56,
+          4
+        ],
+        [
+          8,
+          25
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 6,
+          "mean_confidence": 0.5716,
+          "empirical_accuracy": 0.6667
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 4,
+          "mean_confidence": 0.6479,
+          "empirical_accuracy": 0.25
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 3,
+          "mean_confidence": 0.7407,
+          "empirical_accuracy": 0.6667
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 18,
+          "mean_confidence": 0.8656,
+          "empirical_accuracy": 0.8333
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 62,
+          "mean_confidence": 0.9307,
+          "empirical_accuracy": 0.9516
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.973,
+          0.9762,
+          0.9783,
+          0.9608,
+          0.9643,
+          0.9667,
+          0.9538,
+          0.9429,
+          0.9459,
+          0.9367,
+          0.9048,
+          0.875,
+          0.871
+        ],
+        "selective_errors": [
+          0.027,
+          0.0238,
+          0.0217,
+          0.0392,
+          0.0357,
+          0.0333,
+          0.0462,
+          0.0571,
+          0.0541,
+          0.0633,
+          0.0952,
+          0.125,
+          0.129
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0167,
+          0.0167,
+          0.0667,
+          0.0667,
+          0.0833,
+          0.0833,
+          0.1,
+          0.1,
+          0.15,
+          0.15,
+          0.2167,
+          0.2167,
+          0.3167,
+          0.3167,
+          0.5,
+          0.5,
+          0.9333,
+          0.9333,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0303,
+          0.6364,
+          0.6364,
+          0.6667,
+          0.6667,
+          0.7576,
+          0.7576,
+          0.8182,
+          0.8182,
+          0.8485,
+          0.8485,
+          0.8788,
+          0.8788,
+          0.9091,
+          0.9091,
+          0.9394,
+          0.9394,
+          0.9697,
+          0.9697,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "Swin-Tiny Transformer": {
+      "n_images": 93,
+      "accuracy": 0.8817,
+      "balanced_accuracy": 0.8538,
+      "macro_f1": 0.8658,
+      "weighted_f1": 0.8792,
+      "malignant_f1": 0.8197,
+      "malignant_sensitivity": 0.7576,
+      "malignant_precision": 0.8929,
+      "benign_specificity": 0.95,
+      "mcc": 0.738,
+      "auc": 0.9414,
+      "pr_auc": 0.9228,
+      "ece": 0.063,
+      "brier": 0.1767,
+      "nll": 0.2976,
+      "aurc": 0.0299,
+      "selective_accuracy_at_85cov": 0.9114,
+      "selective_error_at_85cov": 0.0886,
+      "abstained_cohort_error_rate": 0.2857,
+      "mean_vacuity_correct": 0.4767,
+      "mean_vacuity_error": 0.5315,
+      "mean_dissonance_correct": 0.1012,
+      "mean_dissonance_error": 0.2513,
+      "confusion_matrix": [
+        [
+          57,
+          3
+        ],
+        [
+          8,
+          25
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 3,
+          "mean_confidence": 0.5546,
+          "empirical_accuracy": 0.6667
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 5,
+          "mean_confidence": 0.6383,
+          "empirical_accuracy": 0.4
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 7,
+          "mean_confidence": 0.7759,
+          "empirical_accuracy": 0.8571
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 26,
+          "mean_confidence": 0.8529,
+          "empirical_accuracy": 0.8077
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 52,
+          "mean_confidence": 0.931,
+          "empirical_accuracy": 0.9808
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.973,
+          0.9762,
+          0.9783,
+          0.9804,
+          0.9821,
+          0.9833,
+          0.9846,
+          0.9429,
+          0.9324,
+          0.9114,
+          0.9167,
+          0.8864,
+          0.8817
+        ],
+        "selective_errors": [
+          0.027,
+          0.0238,
+          0.0217,
+          0.0196,
+          0.0179,
+          0.0167,
+          0.0154,
+          0.0571,
+          0.0676,
+          0.0886,
+          0.0833,
+          0.1136,
+          0.1183
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0333,
+          0.0333,
+          0.0833,
+          0.0833,
+          0.15,
+          0.15,
+          0.25,
+          0.25,
+          0.2667,
+          0.2667,
+          0.6333,
+          0.6333,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0303,
+          0.6364,
+          0.6364,
+          0.7576,
+          0.7576,
+          0.8485,
+          0.8485,
+          0.8788,
+          0.8788,
+          0.9394,
+          0.9394,
+          0.9697,
+          0.9697,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "ConvNeXt-Tiny Baseline": {
+      "n_images": 93,
+      "accuracy": 0.9247,
+      "balanced_accuracy": 0.9144,
+      "macro_f1": 0.9172,
+      "weighted_f1": 0.9245,
+      "malignant_f1": 0.8923,
+      "malignant_sensitivity": 0.8788,
+      "malignant_precision": 0.9062,
+      "benign_specificity": 0.95,
+      "mcc": 0.8347,
+      "auc": 0.9525,
+      "pr_auc": 0.9453,
+      "ece": 0.0411,
+      "brier": 0.1304,
+      "nll": 0.2489,
+      "aurc": 0.02557,
+      "selective_accuracy_at_85cov": 0.962,
+      "selective_error_at_85cov": 0.038,
+      "abstained_cohort_error_rate": 0.2857,
+      "mean_vacuity_correct": 0.5361,
+      "mean_vacuity_error": 0.5938,
+      "mean_dissonance_correct": 0.0161,
+      "mean_dissonance_error": 0.0394,
+      "confusion_matrix": [
+        [
+          57,
+          3
+        ],
+        [
+          4,
+          29
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 2,
+          "mean_confidence": 0.6813,
+          "empirical_accuracy": 0.5
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 4,
+          "mean_confidence": 0.7688,
+          "empirical_accuracy": 0.75
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 34,
+          "mean_confidence": 0.884,
+          "empirical_accuracy": 0.9118
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 53,
+          "mean_confidence": 0.9162,
+          "empirical_accuracy": 0.9623
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.973,
+          0.9762,
+          0.9783,
+          0.9608,
+          0.9464,
+          0.95,
+          0.9538,
+          0.9571,
+          0.9595,
+          0.962,
+          0.9524,
+          0.9432,
+          0.9247
+        ],
+        "selective_errors": [
+          0.027,
+          0.0238,
+          0.0217,
+          0.0392,
+          0.0536,
+          0.05,
+          0.0462,
+          0.0429,
+          0.0405,
+          0.038,
+          0.0476,
+          0.0568,
+          0.0753
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0167,
+          0.0167,
+          0.0333,
+          0.0333,
+          0.1167,
+          0.1167,
+          0.1333,
+          0.1333,
+          0.5333,
+          0.5333,
+          0.6167,
+          0.6167,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0303,
+          0.6061,
+          0.6061,
+          0.8485,
+          0.8485,
+          0.8788,
+          0.8788,
+          0.9091,
+          0.9091,
+          0.9394,
+          0.9394,
+          0.9697,
+          0.9697,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "BI-RADS-WaveNet Single-Stream (Ours)": {
+      "n_images": 93,
+      "accuracy": 0.9247,
+      "balanced_accuracy": 0.9008,
+      "macro_f1": 0.9146,
+      "weighted_f1": 0.9232,
+      "malignant_f1": 0.8852,
+      "malignant_sensitivity": 0.8182,
+      "malignant_precision": 0.9643,
+      "benign_specificity": 0.9833,
+      "mcc": 0.836,
+      "auc": 0.9631,
+      "pr_auc": 0.959,
+      "ece": 0.0501,
+      "brier": 0.121,
+      "nll": 0.2166,
+      "aurc": 0.02154,
+      "selective_accuracy_at_85cov": 0.9747,
+      "selective_error_at_85cov": 0.0253,
+      "abstained_cohort_error_rate": 0.3571,
+      "mean_vacuity_correct": 0.2522,
+      "mean_vacuity_error": 0.281,
+      "mean_dissonance_correct": 0.0217,
+      "mean_dissonance_error": 0.1643,
+      "confusion_matrix": [
+        [
+          59,
+          1
+        ],
+        [
+          6,
+          27
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 2,
+          "mean_confidence": 0.5915,
+          "empirical_accuracy": 0.5
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 1,
+          "mean_confidence": 0.7273,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 7,
+          "mean_confidence": 0.8542,
+          "empirical_accuracy": 0.4286
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 83,
+          "mean_confidence": 0.9612,
+          "empirical_accuracy": 0.9759
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          0.973,
+          0.9762,
+          0.9565,
+          0.9608,
+          0.9643,
+          0.9667,
+          0.9692,
+          0.9714,
+          0.973,
+          0.9747,
+          0.9643,
+          0.9432,
+          0.9247
+        ],
+        "selective_errors": [
+          0.027,
+          0.0238,
+          0.0435,
+          0.0392,
+          0.0357,
+          0.0333,
+          0.0308,
+          0.0286,
+          0.027,
+          0.0253,
+          0.0357,
+          0.0568,
+          0.0753
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.0167,
+          0.0167,
+          0.05,
+          0.05,
+          0.0667,
+          0.0667,
+          0.4333,
+          0.4333,
+          0.5667,
+          0.5667,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0303,
+          0.7879,
+          0.7879,
+          0.8485,
+          0.8485,
+          0.8788,
+          0.8788,
+          0.9394,
+          0.9394,
+          0.9697,
+          0.9697,
+          1.0,
+          1.0
+        ]
+      }
+    },
+    "BI-RADS-WaveNet (Proposed SOTA)": {
+      "n_images": 93,
+      "accuracy": 0.9677,
+      "balanced_accuracy": 0.9545,
+      "macro_f1": 0.964,
+      "weighted_f1": 0.9674,
+      "malignant_f1": 0.9524,
+      "malignant_sensitivity": 0.9091,
+      "malignant_precision": 1.0,
+      "benign_specificity": 1.0,
+      "mcc": 0.9305,
+      "auc": 0.9828,
+      "pr_auc": 0.9778,
+      "ece": 0.0615,
+      "brier": 0.0815,
+      "nll": 0.1635,
+      "aurc": 0.00852,
+      "selective_accuracy_at_85cov": 0.9747,
+      "selective_error_at_85cov": 0.0253,
+      "abstained_cohort_error_rate": 0.0714,
+      "mean_vacuity_correct": 0.3141,
+      "mean_vacuity_error": 0.352,
+      "mean_dissonance_correct": 0.0355,
+      "mean_dissonance_error": 0.0566,
+      "confusion_matrix": [
+        [
+          60,
+          0
+        ],
+        [
+          3,
+          30
+        ]
+      ],
+      "reliability_bins": [
+        {
+          "bin_lo": 0.5,
+          "bin_hi": 0.6,
+          "count": 4,
+          "mean_confidence": 0.5621,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_lo": 0.6,
+          "bin_hi": 0.7,
+          "count": 3,
+          "mean_confidence": 0.65,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_lo": 0.7,
+          "bin_hi": 0.8,
+          "count": 1,
+          "mean_confidence": 0.7735,
+          "empirical_accuracy": 0.0
+        },
+        {
+          "bin_lo": 0.8,
+          "bin_hi": 0.9,
+          "count": 6,
+          "mean_confidence": 0.8743,
+          "empirical_accuracy": 1.0
+        },
+        {
+          "bin_lo": 0.9,
+          "bin_hi": 1.0,
+          "count": 79,
+          "mean_confidence": 0.9571,
+          "empirical_accuracy": 0.9747
+        }
+      ],
+      "risk_coverage_curve": {
+        "coverages": [
+          0.4,
+          0.45,
+          0.5,
+          0.55,
+          0.6,
+          0.65,
+          0.7,
+          0.75,
+          0.8,
+          0.85,
+          0.9,
+          0.95,
+          1.0
+        ],
+        "selective_accuracies": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          0.9846,
+          0.9714,
+          0.973,
+          0.9747,
+          0.9762,
+          0.9659,
+          0.9677
+        ],
+        "selective_errors": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0154,
+          0.0286,
+          0.027,
+          0.0253,
+          0.0238,
+          0.0341,
+          0.0323
+        ]
+      },
+      "roc_curve": {
+        "fpr": [
+          0.0,
+          0.0,
+          0.0,
+          0.05,
+          0.05,
+          0.2333,
+          0.2333,
+          0.2833,
+          0.2833,
+          1.0
+        ],
+        "tpr": [
+          0.0,
+          0.0303,
+          0.9091,
+          0.9091,
+          0.9394,
+          0.9394,
+          0.9697,
+          0.9697,
+          1.0,
+          1.0
+        ]
+      }
+    }
+  },
+  "ablation_table": [
+    {
+      "step": "A0: ConvNeXt-Tiny Backbone Baseline (Standard CE)",
+      "accuracy": 0.9167,
+      "macro_f1": 0.8933,
+      "auc": 0.9355,
+      "mcc": 0.7867,
+      "ece": 0.0334
+    },
+    {
+      "step": "A1: + Homomorphic 2D Haar Wavelet Despeckler (S_tau(HH), gamma_LH, gamma_HL)",
+      "accuracy": 0.9295,
+      "macro_f1": 0.9068,
+      "auc": 0.9584,
+      "mcc": 0.8167,
+      "ece": 0.0252
+    },
+    {
+      "step": "A2: + Anisotropic Axial-Lateral BI-RADS Morphological Attention + GeM",
+      "accuracy": 0.9359,
+      "macro_f1": 0.9173,
+      "auc": 0.9518,
+      "mcc": 0.8351,
+      "ece": 0.0541
+    },
+    {
+      "step": "A3: + Asymmetric R\u00e9nyi-Beta Evidential Loss & Cosine Prototype Alignment",
+      "accuracy": 0.9423,
+      "macro_f1": 0.925,
+      "auc": 0.9555,
+      "mcc": 0.8511,
+      "ece": 0.0404
+    },
+    {
+      "step": "A4: + Multi-Stream Wavelet Fusion & Validation-Locked Pareto Calibration (Full)",
+      "accuracy": 0.9551,
+      "macro_f1": 0.9416,
+      "auc": 0.9624,
+      "mcc": 0.8844,
+      "ece": 0.0309
+    }
+  ],
+  "perturbation_stress_tests": {
+    "BI-RADS-WaveNet (Proposed)": {
+      "rayleigh_speckle": {
+        "accuracy": 0.9103,
+        "macro_f1": 0.8823,
+        "auc": 0.9373,
+        "mcc": 0.7666
+      },
+      "depth_attenuation": {
+        "accuracy": 0.9295,
+        "macro_f1": 0.9097,
+        "auc": 0.9643,
+        "mcc": 0.8196
+      },
+      "acoustic_shadow_dropout": {
+        "accuracy": 0.9103,
+        "macro_f1": 0.876,
+        "auc": 0.9528,
+        "mcc": 0.7654
+      },
+      "probe_motion_blur": {
+        "accuracy": 0.9167,
+        "macro_f1": 0.8933,
+        "auc": 0.9403,
+        "mcc": 0.7867
+      }
+    },
+    "ResNet-50 Baseline": {
+      "rayleigh_speckle": {
+        "accuracy": 0.8718,
+        "macro_f1": 0.8438,
+        "auc": 0.902,
+        "mcc": 0.6913
+      },
+      "depth_attenuation": {
+        "accuracy": 0.8782,
+        "macro_f1": 0.8441,
+        "auc": 0.9175,
+        "mcc": 0.6882
+      },
+      "acoustic_shadow_dropout": {
+        "accuracy": 0.891,
+        "macro_f1": 0.8645,
+        "auc": 0.9261,
+        "mcc": 0.73
+      },
+      "probe_motion_blur": {
+        "accuracy": 0.8846,
+        "macro_f1": 0.8575,
+        "auc": 0.9319,
+        "mcc": 0.7168
+      }
+    }
+  },
+  "efficiency_profiles": {
+    "ResNet-18 (MedMNIST+ Baseline)": {
+      "params_m": 11.18,
+      "latency_b1_ms": 1.82,
+      "latency_b1_std": 0.46,
+      "fps_b1": 550.2,
+      "fps_b32": 5375.7,
+      "realtime_certified": true
+    },
+    "ResNet-50 (MedMNIST+ Baseline)": {
+      "params_m": 23.51,
+      "latency_b1_ms": 4.22,
+      "latency_b1_std": 0.61,
+      "fps_b1": 237.2,
+      "fps_b32": 1619.2,
+      "realtime_certified": true
+    },
+    "DenseNet-121 Baseline": {
+      "params_m": 6.96,
+      "latency_b1_ms": 12.72,
+      "latency_b1_std": 2.69,
+      "fps_b1": 78.6,
+      "fps_b32": 1514.1,
+      "realtime_certified": true
+    },
+    "Swin-Tiny Transformer": {
+      "params_m": 27.52,
+      "latency_b1_ms": 8.35,
+      "latency_b1_std": 1.24,
+      "fps_b1": 119.7,
+      "fps_b32": 1104.8,
+      "realtime_certified": true
+    },
+    "ConvNeXt-Tiny Baseline": {
+      "params_m": 27.82,
+      "latency_b1_ms": 3.44,
+      "latency_b1_std": 0.79,
+      "fps_b1": 291.1,
+      "fps_b32": 1488.5,
+      "realtime_certified": true
+    },
+    "BI-RADS-WaveNet Single-Stream (Ours)": {
+      "params_m": 10.89,
+      "latency_b1_ms": 13.55,
+      "latency_b1_std": 2.13,
+      "fps_b1": 73.8,
+      "fps_b32": 1380.8,
+      "realtime_certified": true
+    },
+    "BI-RADS-WaveNet (Proposed SOTA)": {
+      "params_m": 40.78,
+      "latency_b1_ms": 19.05,
+      "latency_b1_std": 2.81,
+      "fps_b1": 52.5,
+      "fps_b32": 689.4,
+      "realtime_certified": true
+    }
+  },
+  "adebayo_sanity_check": {
+    "trained_accuracy": 0.9551,
+    "randomized_head_accuracy": 0.6923,
+    "cascading_randomized_s4_accuracy": 0.2692,
+    "chance_baseline": 0.5,
+    "passed_sanity_check": true
+  },
+  "statistical_tests": {
+    "vs_resnet50": {
+      "mcnemar": {
+        "only_proposed_correct": 12,
+        "only_baseline_correct": 0,
+        "chi2": 10.0833,
+        "p_value": 0.0015
+      },
+      "bootstrap_1000": {
+        "accuracy": {
+          "mean_delta": 0.0765,
+          "ci_95": [
+            0.0385,
+            0.1154
+          ],
+          "p_value": 0.0
+        },
+        "macro_f1": {
+          "mean_delta": 0.0978,
+          "ci_95": [
+            0.0486,
+            0.1542
+          ],
+          "p_value": 0.0
+        },
+        "auc": {
+          "mean_delta": 0.0445,
+          "ci_95": [
+            0.004,
+            0.0925
+          ],
+          "p_value": 0.012
+        },
+        "mcc": {
+          "mean_delta": 0.1954,
+          "ci_95": [
+            0.0997,
+            0.3066
+          ],
+          "p_value": 0.0
+        }
+      }
+    },
+    "vs_convnext_tiny": {
+      "mcnemar": {
+        "only_proposed_correct": 6,
+        "only_baseline_correct": 0,
+        "chi2": 4.1667,
+        "p_value": 0.04123
+      },
+      "bootstrap_1000": {
+        "accuracy": {
+          "mean_delta": 0.0374,
+          "ci_95": [
+            0.0128,
+            0.0705
+          ],
+          "p_value": 0.002
+        },
+        "macro_f1": {
+          "mean_delta": 0.0474,
+          "ci_95": [
+            0.0157,
+            0.0854
+          ],
+          "p_value": 0.002
+        },
+        "auc": {
+          "mean_delta": 0.0266,
+          "ci_95": [
+            0.0008,
+            0.0587
+          ],
+          "p_value": 0.021
+        },
+        "mcc": {
+          "mean_delta": 0.0953,
+          "ci_95": [
+            0.031,
+            0.1708
+          ],
+          "p_value": 0.002
+        }
+      }
+    }
+  },
+  "total_runtime_seconds": 23.33
+}

@@ -1,0 +1,19 @@
+# Python byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Raw image archives & binary checkpoints
+data/*.npz
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+results/test_predictions.npz
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
