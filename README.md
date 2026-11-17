@@ -1,4 +1,4 @@
-# BI-RADS-WaveNet: Homomorphic Wavelet Despeckling, Anisotropic Morphological Attention, and Rényi-Calibrated Evidential Triage for Breast Ultrasound Oncology
+# BI-RADS-WaveNet: Physics-Informed Wavelet and Evidential Network for Breast Ultrasound Oncology
 
 This repository provides the complete, standalone, and deterministic PyTorch implementation of **BI-RADS-WaveNet**, a physics-guided evidential deep learning architecture evaluated on the high-resolution **BreastMNIST+** ($224 \times 224$, $N = 780$) B-mode breast ultrasound oncology benchmark.
 
