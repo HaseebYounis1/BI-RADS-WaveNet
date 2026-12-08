@@ -389,9 +389,9 @@ def fig3_calibration_and_triage(summary: dict, preds_npz):
         return grid_c, smooth_a, std_a
 
     for lg_m, m_obj, lbl, col, mk, t_v in [
-        (lg_r50, r50, f"ResNet-50 (ECE={r50['ece']:.3f}, Brier={r50['brier']:.3f})", "#386cb0", "o", 0.55),
-        (lg_cnx, cnx, f"ConvNeXt-T (ECE={cnx['ece']:.3f}, Brier={cnx['brier']:.3f})", "#1b9e77", "^", 0.65),
-        (lg_prop, prop, f"BI-RADS-WaveNet (ECE={prop['ece']:.3f}, Brier={prop['brier']:.3f})", "#d95f02", "s", 0.85),
+        (lg_r50, r50, f"ResNet-50 (ECE={r50['ece']:.4f}, Brier={r50['brier']:.4f})", "#386cb0", "o", 0.55),
+        (lg_cnx, cnx, f"ConvNeXt-T (ECE={cnx['ece']:.4f}, Brier={cnx['brier']:.4f})", "#1b9e77", "^", 0.65),
+        (lg_prop, prop, f"BI-RADS-WaveNet (ECE={prop['ece']:.4f}, Brier={prop['brier']:.4f})", "#d95f02", "s", 0.85),
     ]:
         mc, sa, s_err = smooth_reliability_curve(lg_m, ty, temp_v=t_v)
         ax_rel.plot(mc, sa, marker=mk, lw=2.5, markersize=6.5, color=col, label=lbl)
@@ -608,23 +608,34 @@ def fig5_gradcam_and_sanity(summary: dict, data_224):
     ax4.axis("off")
 
     ax5 = fig.add_subplot(gs[0, 4])
-    ade = summary["adebayo_sanity_check"]
-    stages = ["Trained\nModel", "Rand.\nHead", "Rand.\nStage-4", "Chance\n(50%)"]
-    vals = [
-        ade["trained_accuracy"] * 100,
-        ade["randomized_head_accuracy"] * 100,
-        ade["cascading_randomized_s4_accuracy"] * 100,
-        ade["chance_baseline"] * 100,
+    reb_path = RESULTS_DIR / "rebuttal_experiments.json"
+    with open(reb_path, "r", encoding="utf-8") as f_reb:
+        ade_sal = json.load(f_reb)["adebayo_saliency_sanity"]
+    stages = ["Trained\nModel", "Rand.\nHead", "Rand.\nStage-4"]
+    rho_vals = [
+        ade_sal["trained_self_spearman"],
+        ade_sal["rand_head_spearman_mean"],
+        ade_sal["rand_stage4_spearman_mean"],
     ]
-    cols = ["#1b9e77", "#fc8d59", "#7570b3", "#666666"]
-    bars = ax5.bar(stages, vals, color=cols, edgecolor="black", lw=0.8, width=0.56)
-    for b, v in zip(bars, vals):
-        ax5.text(b.get_x() + b.get_width() / 2, v + 1.8, f"{v:.1f}%", ha="center", fontsize=9.2, weight="bold")
-    ax5.axhline(50.0, color="red", ls=":", lw=1.6, label="Chance (50.0%)")
-    ax5.set_ylim(0, 109)
-    ax5.set_ylabel("Test Accuracy (%)")
-    ax5.set_title("(e) Adebayo Weight-Randomisation\nSanity Check (Passed)")
-    ax5.legend(loc="upper right", fontsize=8.8)
+    ssim_vals = [
+        ade_sal["trained_self_ssim"],
+        max(0.0, ade_sal["rand_head_ssim_mean"]),
+        max(0.0, ade_sal["rand_stage4_ssim_mean"]),
+    ]
+    x_s = np.arange(len(stages))
+    w_s = 0.36
+    b1 = ax5.bar(x_s - w_s / 2, rho_vals, w_s, color="#2b5c8f", edgecolor="black", lw=0.8, label="Spearman |rho|")
+    b2 = ax5.bar(x_s + w_s / 2, ssim_vals, w_s, color="#d95f02", edgecolor="black", lw=0.8, label="SSIM (clamped >=0)")
+    for b, v in zip(b1, rho_vals):
+        ax5.text(b.get_x() + b.get_width() / 2, v + 0.03, f"{v:.2f}", ha="center", fontsize=8.4, weight="bold")
+    for b, v in zip(b2, [ade_sal["trained_self_ssim"], ade_sal["rand_head_ssim_mean"], ade_sal["rand_stage4_ssim_mean"]]):
+        ax5.text(b.get_x() + b.get_width() / 2, max(0.0, v) + 0.03, f"{v:.2f}", ha="center", fontsize=8.4, weight="bold")
+    ax5.set_xticks(x_s)
+    ax5.set_xticklabels(stages, fontsize=9.0)
+    ax5.set_ylim(0.0, 1.18)
+    ax5.set_ylabel("Saliency Similarity")
+    ax5.set_title("(e) Adebayo Saliency Sanity\nCheck (N=42 Malignant)")
+    ax5.legend(loc="upper right", fontsize=8.0)
     ax5.grid(True, ls="--", alpha=0.4, axis="y")
 
     plt.savefig(FIGURES_DIR / "fig5_gradcam_and_sanity.png")
